@@ -1,26 +1,58 @@
 <style scoped>
-h3{
-  font-weight: lighter;
-}
-p{
-  color: red;
+.error{
+  color:red;
 }
 </style>
 
 <template>
-  <h3>{{ info }}</h3>
-  <p>{{someInfo}}</p>
+  <input type="text" v-model="userName" placeholder="Name">
+  <input type="password" v-model="userPass" placeholder="Password">
+  <input type="email" v-model="userEmail" placeholder="email">
+  <!-- <p>{{ userName }}</p>
+  <p>{{ userPass }}</p>
+  <p>{{ userEmail }}</p> -->
+  <button @click="sendData()">Send</button>
+  <p>{{ users }}</p>
+  <p className = "error">{{ error }}</p>
+
+  <div v-if="users.length == 0">
+    <h2>No users found</h2>
+  </div>
+
+  <!-- v-else-if = "" -->
+   <!-- v-else -->
 
 
-  <button type="button" @click="this.info = 'Some new'">Send</button>
+  <div v-for="(el, index) in users" :key="index">
+    <h3>{{ el.name }}</h3>
+    <p>{{ el.email }}</p>
+  </div>
 </template>
 
 <script>
 export default{
   data(){
     return{
-      info: 'Title',
-      someInfo: 'Some info'
+      users:[],
+      userName:'',
+      userPass:'',
+      userEmail:'',
+      error:''
+    }
+  },
+  methods:{
+    sendData(){
+  if(this.userName === '' || this.userPass === '' || this.userEmail === ''){
+        this.error = 'All fields are required'
+        return
+      }
+      this.error = '';
+
+      this.users.push({
+        name: this.userName,
+        pass: this.userPass,
+        email: this.userEmail
+      })
     }
   }
 }
