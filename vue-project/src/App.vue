@@ -12,8 +12,8 @@
   <p>{{ userPass }}</p>
   <p>{{ userEmail }}</p> -->
   <button @click="sendData()">Send</button>
-  <p>{{ users }}</p>
-  <p className = "error">{{ error }}</p>
+  <!-- <p>{{ users }}</p>-->
+  <p className = "error">{{ error }}</p> 
 
   <div v-if="users.length == 0">
     <h2>No users found</h2>
@@ -23,14 +23,20 @@
    <!-- v-else -->
 
 
-  <div v-for="(el, index) in users" :key="index">
+  <!-- <div v-for="(el, index) in users" :key="index">
     <h3>{{ el.name }}</h3>
     <p>{{ el.email }}</p>
-  </div>
+  </div>   տեղափոխում ենք User.vues -->
+  <!-- <User v-for="(el,index) in users" :key="index" :user="el" @click="deleteUser(index)"/> -->
+     <User v-for="(el,index) in users" :key="index" :user="el" :index="index" :deleteUser="deleteUser"/>
 </template>
 
 <script>
+import User from './components/User.vue'
 export default{
+  components:{
+    User
+  },
   data(){
     return{
       users:[],
@@ -42,7 +48,7 @@ export default{
   },
   methods:{
     sendData(){
-  if(this.userName === '' || this.userPass === '' || this.userEmail === ''){
+      if(this.userName === '' || this.userPass === '' || this.userEmail === ''){
         this.error = 'All fields are required'
         return
       }
@@ -53,6 +59,9 @@ export default{
         pass: this.userPass,
         email: this.userEmail
       })
+    },
+    deleteUser(index){
+      this.users.splice(index,1);
     }
   }
 }
